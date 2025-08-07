@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+/* Kronos Theme - Dark Blue & White */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 215 100% 2%;
+  --foreground: 0 0% 100%;
+  --card: 215 45% 3%;
+  --card-foreground: 0 0% 100%;
+  --primary: 210 100% 65%;
+  --primary-foreground: 215 100% 8%;
+  --secondary: 215 35% 5%;
+  --secondary-foreground: 210 40% 85%;
+  --muted: 215 30% 4%;
+  --muted-foreground: 210 20% 70%;
+  --accent: 210 100% 65%;
+  --accent-foreground: 215 100% 8%;
+  --destructive: 0 84% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 215 50% 8%;
+  --input: 215 40% 6%;
+  --ring: 210 100% 65%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Mobile viewport optimization */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  touch-action: manipulation;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(1, 4, 15, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 138, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.9);
+}
+
+/* Mobile-first responsive tweaks */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  
+  /* Ensure touch targets are at least 44px */
+  button, [role="button"] {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  
+  /* Optimize form inputs for mobile */
+  input[type="text"], input[type="email"], textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Improve focus visibility on mobile */
+@media (max-width: 768px) {
+  *:focus {
+    outline: 2px solid rgba(59, 130, 246, 0.8);
+    outline-offset: 2px;
+  }
 }
